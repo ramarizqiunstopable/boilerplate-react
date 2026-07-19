@@ -1,6 +1,6 @@
 export const Sidebar = () => {
   return (
-    <aside className="w-64 bg-white p-6 hidden md:block sticky top-0 h-screen overflow-y-auto border-r border-gray-100 flex-shrink-0" data-testid="sidebar">
+    <aside className="w-64 bg-white p-6 hidden md:flex flex-col relative border-r border-gray-100 flex-shrink-0" data-testid="sidebar">
       <div className="flex items-center gap-2 mb-10">
         <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">M</div>
         <h1 className="text-xl font-bold tracking-tight text-gray-900">.</h1>

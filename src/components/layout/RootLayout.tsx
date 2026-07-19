@@ -4,16 +4,17 @@ import { Navbar } from './Navbar';
 
 export const RootLayout = () => {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-background">
-      {/* Main Container */}
-      <div className="relative z-10 flex min-h-screen">
-        <Sidebar />
-        {/* Main Content */}
-        <main className="flex-1 p-8 overflow-y-auto">
+    <div className="flex h-screen w-full bg-background overflow-hidden">
+      {/* Sidebar (Fixed) */}
+      <Sidebar />
+      
+      {/* Main Content Area (Scrollable) */}
+      <main className="flex-1 overflow-y-auto p-8 h-full">
+        <div className="max-w-7xl mx-auto">
           <Navbar />
           <Outlet />
-        </main>
-      </div>
+        </div>
+      </main>
     </div>
   );
 };
