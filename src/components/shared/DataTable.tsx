@@ -43,14 +43,14 @@ export function DataTable<TData, TValue>({
 
   return (
     <div>
-      <div className="rounded-md border border-white/10 bg-white/5 backdrop-blur-md">
+      <div className="rounded-md border border-border">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id} className="border-white/10 hover:bg-white/5 border-b">
+              <TableRow key={headerGroup.id} className="border-b border-border bg-muted/50 hover:bg-muted/50">
                 {headerGroup.headers.map((header) => {
                   return (
-                    <TableHead key={header.id} className="text-white/70">
+                    <TableHead key={header.id} className="text-muted-foreground font-medium text-xs uppercase tracking-wider">
                       {header.isPlaceholder
                         ? null
                         : flexRender(
@@ -69,10 +69,10 @@ export function DataTable<TData, TValue>({
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && 'selected'}
-                  className="border-white/10 hover:bg-white/10 transition-colors border-b"
+                  className="border-b border-border hover:bg-muted/50 transition-colors"
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className="text-white/90">
+                    <TableCell key={cell.id} className="text-sm text-foreground">
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
@@ -80,7 +80,7 @@ export function DataTable<TData, TValue>({
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={columns.length} className="h-24 text-center text-white/50">
+                <TableCell colSpan={columns.length} className="h-24 text-center text-sm text-muted-foreground">
                   No results.
                 </TableCell>
               </TableRow>
@@ -94,7 +94,7 @@ export function DataTable<TData, TValue>({
           size="sm"
           onClick={() => table.previousPage()}
           disabled={!table.getCanPreviousPage()}
-          className="border-white/10 bg-white/5 text-white hover:bg-white/20 hover:text-white"
+          className="text-foreground text-sm"
         >
           Previous
         </Button>
@@ -103,7 +103,7 @@ export function DataTable<TData, TValue>({
           size="sm"
           onClick={() => table.nextPage()}
           disabled={!table.getCanNextPage()}
-          className="border-white/10 bg-white/5 text-white hover:bg-white/20 hover:text-white"
+          className="text-foreground text-sm"
         >
           Next
         </Button>

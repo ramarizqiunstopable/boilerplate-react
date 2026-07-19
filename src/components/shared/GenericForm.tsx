@@ -52,21 +52,21 @@ export function GenericForm<T extends z.ZodType<any, any>>({
             name={field.name as any}
             render={({ field: formField }: any) => (
               <FormItem>
-                <FormLabel className="text-white/80">{field.label}</FormLabel>
+                <FormLabel className="text-foreground font-medium">{field.label}</FormLabel>
                 <FormControl>
                   <Input 
                     type={field.type || 'text'} 
                     placeholder={field.placeholder} 
                     {...formField} 
-                    className="border-white/20 bg-white/5 text-white placeholder:text-white/40 focus-visible:ring-white/30"
+                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   />
                 </FormControl>
-                <FormMessage className="text-red-400" />
+                <FormMessage className="text-destructive text-sm font-medium" />
               </FormItem>
             )}
           />
         ))}
-        <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20">
+        <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-medium">
           {submitText}
         </Button>
       </form>
